@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Android Studio New UI (Islands Dark) Authentic Palette */
+  --studio-bg: #16171a;
+  --studio-editor: #1e1f22;
+  --studio-panel: #26282e;
+  --studio-elevated: #2b2d30;
+  --studio-line: #363940;
+
+  --studio-ink: #f0f2f5;
+  --studio-ink-muted: #bcbec4;
+  --studio-ink-subtle: #868a91;
+
+  /* Android & Kotlin Accents */
+  --studio-green: #59a869;
+  --studio-green-bright: #3ddc84;
+  --studio-green-deep: #254d32;
+  --studio-blue: #3574f0;
+  --studio-blue-soft: #56a8f5;
+  --studio-kotlin-orange: #cf8e6d;
+  --studio-kotlin-purple: #c77dbb;
+  --studio-kotlin-gold: #e5c07b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-studio-bg: var(--studio-bg);
+  --color-studio-editor: var(--studio-editor);
+  --color-studio-panel: var(--studio-panel);
+  --color-studio-elevated: var(--studio-elevated);
+  --color-studio-line: var(--studio-line);
+
+  --color-studio-ink: var(--studio-ink);
+  --color-studio-ink-muted: var(--studio-ink-muted);
+  --color-studio-ink-subtle: var(--studio-ink-subtle);
+
+  --color-studio-green: var(--studio-green);
+  --color-studio-green-bright: var(--studio-green-bright);
+  --color-studio-green-deep: var(--studio-green-deep);
+  --color-studio-blue: var(--studio-blue);
+  --color-studio-blue-soft: var(--studio-blue-soft);
+  --color-studio-kotlin-orange: var(--studio-kotlin-orange);
+  --color-studio-kotlin-purple: var(--studio-kotlin-purple);
+  --color-studio-kotlin-gold: var(--studio-kotlin-gold);
+
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:focus-visible {
+  outline: 2px solid var(--studio-green-bright);
+  outline-offset: 2px;
+}
+
+/* Splash typing animation */
+@keyframes splash-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-splash-type {
+  animation: splash-type 0.55s steps(24, end) forwards;
+}
+
+/* Smooth reveal on scroll */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Code-state flip pill (inspired by iqbalwork.com) */
+.code-flip-track {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.code-flip-before,
+.code-flip-after {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.36s ease;
+}
+
+.code-flip-before {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.code-flip-after {
+  transform: translateY(115%);
+  opacity: 0;
+}
+
+.is-flipped .code-flip-before {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.is-flipped .code-flip-after {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* SVG path self-drawing for Clean Architecture diagram */
+.arch-path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-drawn .arch-path {
+  stroke-dashoffset: 0;
+}
+
+.arch-node {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-drawn .arch-node {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Phone preview screen swap transition */
+@keyframes screen-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-screen-swap {
+  animation: screen-swap 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Modal / sheet entrance */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle blinking terminal block cursor */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+
+/* Marquee tech strip (pauses on hover) */
+@keyframes stack-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-stack-marquee {
+  animation: stack-marquee 30s linear infinite;
+}
+
+.animate-stack-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Progress bar fill during simulated Gradle Run */
+@keyframes gradle-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-gradle-progress {
+  transform-origin: left center;
+  animation: gradle-progress 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-type,
+  .animate-screen-swap,
+  .animate-modal-in,
+  .animate-cursor,
+  .animate-stack-marquee,
+  .animate-gradle-progress {
+    animation: none !important;
+  }
+  .reveal-base,
+  .arch-node {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .arch-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #141c17 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
