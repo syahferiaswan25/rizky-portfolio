@@ -155,7 +155,7 @@ export function SplashIntro() {
       >
         <span className="animate-splash-type text-studio-ink-muted inline-flex items-center gap-2">
           <span className="text-studio-green-bright">$</span>
-          <span>rizky.portfolio.ready</span>
+          <span>aswanstudio.ready</span>
           <span className="text-studio-ink-subtle">=</span>
         </span>
         <span className="code-flip-track px-2.5 py-0.5 rounded bg-studio-green-deep text-studio-green-bright font-semibold">

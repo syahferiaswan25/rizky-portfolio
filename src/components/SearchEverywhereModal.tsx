@@ -252,7 +252,7 @@ export function SearchEverywhereModal({
 
         <div className="px-4 py-2 bg-studio-bg border-t border-studio-line font-mono text-[11px] text-studio-ink-subtle flex items-center justify-between">
           <span>↑↓ navigate · ↵ open · esc close</span>
-          <span>Android Studio · rizky_aswan</span>
+          <span>Android Studio · aswanstudio</span>
         </div>
       </div>
     </div>

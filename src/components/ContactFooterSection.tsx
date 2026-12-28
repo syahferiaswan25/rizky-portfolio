@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "../data/profile";
+import { AswanWordmark } from "./AswanLogo";
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -134,10 +135,16 @@ export function ContactFooterSection({
       </section>
 
       <footer className="border-t border-studio-line/60 bg-studio-bg">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-studio-ink-subtle">
-          <span>
-            {PROFILE.fullName} · {PROFILE.location}
-          </span>
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-studio-ink-subtle">
+          <div className="flex flex-wrap items-center gap-3">
+            <AswanWordmark
+              markClassName="w-6 h-4 text-studio-green-bright"
+              textClassName="text-sm"
+            />
+            <span>
+              · {PROFILE.fullName} · {PROFILE.location}
+            </span>
+          </div>
           <a
             href="#top"
             className="text-studio-ink-muted hover:text-studio-green-bright transition-colors"

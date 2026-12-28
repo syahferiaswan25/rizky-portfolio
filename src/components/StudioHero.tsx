@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "../data/profile";
+import { AswanMark } from "./AswanLogo";
 import {
   AndroidIcon,
   CheckIcon,
@@ -176,11 +177,11 @@ export function StudioHero({ onOpenContact, onOpenSearch }: StudioHeroProps) {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-studio-blue/20 text-studio-blue-soft font-mono text-[11px] font-semibold">
-                    RA
+                  <span className="px-1.5 py-0.5 rounded bg-studio-green-deep/80 text-studio-green-bright inline-flex items-center justify-center">
+                    <AswanMark className="w-4 h-3" />
                   </span>
                   <span className="font-mono text-xs text-studio-ink truncate">
-                    rizky_career
+                    aswanstudio
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-studio-ink-muted">
                     <GitBranchIcon className="w-3 h-3 text-studio-ink-subtle" />

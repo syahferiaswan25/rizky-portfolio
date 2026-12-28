@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "../data/profile";
+import { AswanWordmark } from "./AswanLogo";
 import {
   CloseIcon,
   GitBranchIcon,
@@ -60,17 +61,16 @@ export function StudioNavbar({
         }`}
       >
         <div className="h-14 px-3.5 sm:px-5 flex items-center justify-between gap-3">
-          {/* Project Identity (Android Studio New UI badge style) */}
+          {/* Brand Identity */}
           <a
             href="#top"
+            aria-label="aswanstudio home"
             className="inline-flex items-center gap-2.5 min-w-0 group"
           >
-            <span className="w-7 h-7 rounded-md bg-studio-blue/20 border border-studio-blue/40 text-studio-blue-soft font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">
-              RA
-            </span>
-            <span className="font-mono text-xs sm:text-sm font-semibold text-studio-ink truncate">
-              rizky_aswan
-            </span>
+            <AswanWordmark
+              markClassName="w-7 h-5 text-studio-green-bright shrink-0"
+              textClassName="text-sm sm:text-[15px]"
+            />
             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-studio-elevated border border-studio-line font-mono text-[11px] text-studio-ink-muted">
               <GitBranchIcon className="w-3 h-3 text-studio-green-bright" />
               <span>main</span>

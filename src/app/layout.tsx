@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Muhamad Rizky Syahferi Aswan | Senior Android Developer",
+  title: "aswanstudio | Muhamad Rizky Syahferi Aswan · Senior Android Developer",
   description:
-    "Senior Android Developer with 8 years of experience shipping scalable native Android (Kotlin) and Flutter mobile applications. Clean Architecture, MVVM, Coroutines, Room.",
+    "aswanstudio by Muhamad Rizky Syahferi Aswan. Senior Android Developer with 8 years of experience shipping scalable native Android (Kotlin), Flutter apps, and interactive web games.",
 };
 
 export default function RootLayout({
